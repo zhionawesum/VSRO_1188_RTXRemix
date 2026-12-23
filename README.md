@@ -18,9 +18,13 @@ Silkroad Online vSRO 1.188 client.
 - **Effects:** portals, magic and glowing weapons light up their surroundings in their own colour.
 - **Distance fade:** far-away buildings fade into the sky instead of popping in and out.
 - **Water:** rivers, lakes and fountains have their own water colour.
+- **Moving textures:** textures that the client moves, such as the water in fountains, move in the ray-traced image too.
+- **Trees and plants:** leaves let light through and are lit softly instead of flat.
 - **GM console:** opens with Shift+~ on keyboards where ~ is a dead key, such as US-International (game master accounts only).
 - **Weather:** rain and snow replace the sharp sunlight by soft, grey light.
 - **Normals:** characters are lit by the pose they are in, rotated objects are lit from the right side, and edges under 60 degrees are smooth.
+- **Enhanced gear:** the moving glow on enhanced (+) weapons and armour is visible.
+- **Portrait:** the face at the top left is no longer squeezed on wide screens.
 - **Shiny gear:** armour and weapons show their own texture instead of a black reflection image.
 - **Glow:** the client's glow effect no longer covers the path-traced image.
 

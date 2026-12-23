@@ -28,6 +28,9 @@ if (Get-Process -Name 'sro_client', 'NvRemixBridge' -ErrorAction SilentlyContinu
 $compat = Join-Path $PSScriptRoot 'bin\d3d9.dll'
 if (-not (Test-Path -LiteralPath $compat)) { throw "bin\d3d9.dll is missing. Unpack the whole download and try again." }
 
+$foliage = Join-Path $PSScriptRoot 'foliage\mod.usda'
+if (-not (Test-Path -LiteralPath $foliage)) { throw "foliage\mod.usda is missing. Unpack the whole download and try again." }
+
 $manifest  = Join-Path $GameDir $ManifestName
 $reinstall = Test-Path -LiteralPath $manifest
 foreach ($name in 'd3d9.dll', '.trex') {
@@ -62,6 +65,10 @@ try {
     Copy-Item -LiteralPath $compat -Destination "$work\files\d3d9.dll"
     # Lets the compatibility layer match the fade into the sky to the draw distance.
     'exposeRemixApi = True' | Set-Content -LiteralPath "$work\files\.trex\bridge.conf" -Encoding ASCII
+
+    # Leaves that let light through: a small Remix mod with settings only, no pictures.
+    New-Item -ItemType Directory -Path "$work\files\rtx-remix\mods\vsro_foliage" -Force | Out-Null
+    Copy-Item -LiteralPath $foliage -Destination "$work\files\rtx-remix\mods\vsro_foliage\mod.usda"
 
     $files = Get-ChildItem -LiteralPath "$work\files" -Recurse -File -Force |
         ForEach-Object { $_.FullName.Substring("$work\files\".Length) }

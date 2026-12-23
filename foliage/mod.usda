@@ -1,0 +1,2459 @@
+#usda 1.0
+(
+    defaultPrim = "RootNode"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+# Leaves of Silkroad Online 1.188 let light through. Generated; the pictures stay those of the game.
+
+over "RootNode"
+{
+    over "Looks"
+    {
+        def Material "mat_04BEED69D2B7DB72"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.083)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.293)
+            }
+        }
+        def Material "mat_057755B4832CE57E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.370, 0.155)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.746, 0.432)
+            }
+        }
+        def Material "mat_09E6CF22AA9E5CC7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.303, 0.274)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.659, 0.618)
+            }
+        }
+        def Material "mat_0AC4411BB71EF47C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.020)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.056)
+            }
+        }
+        def Material "mat_0D2E1C1188197BB6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_0EEC1F66232184D1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.108)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.346)
+            }
+        }
+        def Material "mat_0F3EA3745A61F73C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.045)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.201)
+            }
+        }
+        def Material "mat_0F9484812D54AE9F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.349, 0.500, 0.236)
+                color3f inputs:subsurface_single_scattering_albedo = (0.719, 0.900, 0.563)
+            }
+        }
+        def Material "mat_10F2490A0DE9CDC1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.429, 0.240)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.818, 0.569)
+            }
+        }
+        def Material "mat_1157E62B0555E6EB"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.333, 0.068)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.698, 0.259)
+            }
+        }
+        def Material "mat_11D2D62B40AAE832"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_11DB92B4C8C10031"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.023)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.130)
+            }
+        }
+        def Material "mat_12627AD57A75C9F1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.057)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.232)
+            }
+        }
+        def Material "mat_1270D951B92A39F5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.113)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.355)
+            }
+        }
+        def Material "mat_139F1D2053BFC1B3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.317, 0.500, 0.067)
+                color3f inputs:subsurface_single_scattering_albedo = (0.677, 0.900, 0.256)
+            }
+        }
+        def Material "mat_1424805A150CE358"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.309, 0.152)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.667, 0.428)
+            }
+        }
+        def Material "mat_1531A84261E1A65F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_1542B1BCAFCB415C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.420, 0.275)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.807, 0.619)
+            }
+        }
+        def Material "mat_179013F19F1A604F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.390, 0.500, 0.054)
+                color3f inputs:subsurface_single_scattering_albedo = (0.770, 0.900, 0.223)
+            }
+        }
+        def Material "mat_1AF417BE9AFC490E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.088)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.303)
+            }
+        }
+        def Material "mat_1CD3063896EE160E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.391, 0.046)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.771, 0.204)
+            }
+        }
+        def Material "mat_1F4277FF5E37B300"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.438, 0.375)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.829, 0.752)
+            }
+        }
+        def Material "mat_1F6642BAFA72B947"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_219495161D6C30FF"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.108)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.345)
+            }
+        }
+        def Material "mat_2262391B02A87E99"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.076)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.278)
+            }
+        }
+        def Material "mat_22CBA70D822372BF"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.341, 0.223)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.708, 0.543)
+            }
+        }
+        def Material "mat_2348AA7A6608F1C7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.389, 0.124)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.769, 0.376)
+            }
+        }
+        def Material "mat_23A0F2E3E9658443"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.268, 0.500, 0.156)
+                color3f inputs:subsurface_single_scattering_albedo = (0.609, 0.900, 0.434)
+            }
+        }
+        def Material "mat_23E00FA6DF68D510"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.103)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.335)
+            }
+        }
+        def Material "mat_2565B4BA77DBA15F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_2658C6ADB3D3CAD2"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.332, 0.500, 0.081)
+                color3f inputs:subsurface_single_scattering_albedo = (0.696, 0.900, 0.288)
+            }
+        }
+        def Material "mat_2B5A89DEB752DD44"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.375, 0.500, 0.159)
+                color3f inputs:subsurface_single_scattering_albedo = (0.752, 0.900, 0.440)
+            }
+        }
+        def Material "mat_2C6683264AEE209A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_2C84F0A425C3E634"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.262, 0.500, 0.162)
+                color3f inputs:subsurface_single_scattering_albedo = (0.601, 0.900, 0.444)
+            }
+        }
+        def Material "mat_2D6F02D41F3E96E7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.253)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.588)
+            }
+        }
+        def Material "mat_2ED130905FCE7E67"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.272, 0.181)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.615, 0.476)
+            }
+        }
+        def Material "mat_30887D97F1D98237"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.189, 0.500, 0.082)
+                color3f inputs:subsurface_single_scattering_albedo = (0.491, 0.900, 0.291)
+            }
+        }
+        def Material "mat_30A993A7172768AA"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.313, 0.205)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.671, 0.516)
+            }
+        }
+        def Material "mat_313C735A564759E1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.334, 0.239)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.699, 0.567)
+            }
+        }
+        def Material "mat_31D365D61A3B370D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.353, 0.500, 0.082)
+                color3f inputs:subsurface_single_scattering_albedo = (0.724, 0.900, 0.292)
+            }
+        }
+        def Material "mat_368A2975A84C91DC"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.110)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.349)
+            }
+        }
+        def Material "mat_378F52F950DFD110"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.276, 0.065)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.620, 0.252)
+            }
+        }
+        def Material "mat_393056C929F0A474"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.435, 0.224)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.825, 0.545)
+            }
+        }
+        def Material "mat_3AD96EA461B6BDD5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.402, 0.263)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.785, 0.602)
+            }
+        }
+        def Material "mat_3BD17CC1A2F8BA29"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.385, 0.500, 0.216)
+                color3f inputs:subsurface_single_scattering_albedo = (0.764, 0.900, 0.533)
+            }
+        }
+        def Material "mat_3C6B557B39FFDE75"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.347, 0.500, 0.092)
+                color3f inputs:subsurface_single_scattering_albedo = (0.716, 0.900, 0.313)
+            }
+        }
+        def Material "mat_405068144F1E4F87"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.345, 0.500, 0.023)
+                color3f inputs:subsurface_single_scattering_albedo = (0.714, 0.900, 0.132)
+            }
+        }
+        def Material "mat_4091E4881A2EF763"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.026)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.143)
+            }
+        }
+        def Material "mat_41B935BC1F8E3F64"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.112)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.354)
+            }
+        }
+        def Material "mat_42A834F4E22EB035"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.437, 0.079)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.828, 0.285)
+            }
+        }
+        def Material "mat_445CEA22A81AF9BD"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.052)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.218)
+            }
+        }
+        def Material "mat_4547109A5B3AEF42"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.285, 0.500, 0.207)
+                color3f inputs:subsurface_single_scattering_albedo = (0.634, 0.900, 0.518)
+            }
+        }
+        def Material "mat_45736651636BC102"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.285, 0.500, 0.113)
+                color3f inputs:subsurface_single_scattering_albedo = (0.633, 0.900, 0.355)
+            }
+        }
+        def Material "mat_4758BD819AD09199"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.355, 0.051)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.727, 0.217)
+            }
+        }
+        def Material "mat_48BD1C9B62E3DFE4"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.351, 0.236)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.721, 0.564)
+            }
+        }
+        def Material "mat_495EE3F8826CB941"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.344, 0.500, 0.029)
+                color3f inputs:subsurface_single_scattering_albedo = (0.712, 0.900, 0.151)
+            }
+        }
+        def Material "mat_4A211C7E0B341613"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.216, 0.157)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.533, 0.436)
+            }
+        }
+        def Material "mat_4AFAB640CCFFC698"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.321, 0.500, 0.094)
+                color3f inputs:subsurface_single_scattering_albedo = (0.682, 0.900, 0.317)
+            }
+        }
+        def Material "mat_4CEDDE0FE1DD07C7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.170, 0.114)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.459, 0.357)
+            }
+        }
+        def Material "mat_4D0FAFD1836BE84A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_4F0CABCE9C39DCC6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.311, 0.500, 0.125)
+                color3f inputs:subsurface_single_scattering_albedo = (0.668, 0.900, 0.379)
+            }
+        }
+        def Material "mat_4F3D0F1505C86FD1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.282)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.629)
+            }
+        }
+        def Material "mat_5009587E14F2E19B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.185, 0.500, 0.095)
+                color3f inputs:subsurface_single_scattering_albedo = (0.483, 0.900, 0.319)
+            }
+        }
+        def Material "mat_51160C697A979CA0"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.027)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.146)
+            }
+        }
+        def Material "mat_51AEE5C7726060A1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.268, 0.500, 0.194)
+                color3f inputs:subsurface_single_scattering_albedo = (0.609, 0.900, 0.497)
+            }
+        }
+        def Material "mat_51D28C01E8D62B23"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.340, 0.500, 0.101)
+                color3f inputs:subsurface_single_scattering_albedo = (0.707, 0.900, 0.332)
+            }
+        }
+        def Material "mat_51FB45020640B1AE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_5397099B45E059C6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.242, 0.034)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.571, 0.169)
+            }
+        }
+        def Material "mat_5537DCA8279B5A3F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.238, 0.500, 0.080)
+                color3f inputs:subsurface_single_scattering_albedo = (0.565, 0.900, 0.286)
+            }
+        }
+        def Material "mat_568130AAD2B3AB0F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.295, 0.500, 0.079)
+                color3f inputs:subsurface_single_scattering_albedo = (0.647, 0.900, 0.285)
+            }
+        }
+        def Material "mat_57D027DFD12AF3E6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.425, 0.186)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.813, 0.485)
+            }
+        }
+        def Material "mat_588168FC1FB72DDF"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.393, 0.500, 0.146)
+                color3f inputs:subsurface_single_scattering_albedo = (0.775, 0.900, 0.417)
+            }
+        }
+        def Material "mat_58FCC84E04F68B13"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.369, 0.500, 0.217)
+                color3f inputs:subsurface_single_scattering_albedo = (0.744, 0.900, 0.534)
+            }
+        }
+        def Material "mat_5AFDE97D7DB5F649"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.084)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.296)
+            }
+        }
+        def Material "mat_5B118BAED584D367"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.378, 0.500, 0.090)
+                color3f inputs:subsurface_single_scattering_albedo = (0.755, 0.900, 0.309)
+            }
+        }
+        def Material "mat_5BF67373DC1C6425"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.320, 0.138)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.681, 0.403)
+            }
+        }
+        def Material "mat_5C1C5C73BCA8C615"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.118)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.365)
+            }
+        }
+        def Material "mat_5D1259B5D2331FE7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.090)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.307)
+            }
+        }
+        def Material "mat_5F1704E0B0E0EABA"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.370, 0.500, 0.219)
+                color3f inputs:subsurface_single_scattering_albedo = (0.746, 0.900, 0.537)
+            }
+        }
+        def Material "mat_602CC7424780D921"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.053)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.220)
+            }
+        }
+        def Material "mat_618E282A91B2211E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.183)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.480)
+            }
+        }
+        def Material "mat_626415BAC8EB5BDC"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.411, 0.373)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.796, 0.749)
+            }
+        }
+        def Material "mat_654697D418CB83F4"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.102)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.334)
+            }
+        }
+        def Material "mat_65B4914508D30DE6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.083)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.294)
+            }
+        }
+        def Material "mat_6651D1920C1A93D7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_665CC071681A2519"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_67324EFEF672CBB2"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.263, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.602, 0.900, 0.636)
+            }
+        }
+        def Material "mat_68C8F646D45BFB97"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.294, 0.500, 0.113)
+                color3f inputs:subsurface_single_scattering_albedo = (0.646, 0.900, 0.356)
+            }
+        }
+        def Material "mat_694BCA24D6E90149"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.232)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.558)
+            }
+        }
+        def Material "mat_6BCA0B2A401C1FDD"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.280, 0.500, 0.020)
+                color3f inputs:subsurface_single_scattering_albedo = (0.626, 0.900, 0.061)
+            }
+        }
+        def Material "mat_6C591A58FFBDAB2B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.285, 0.500, 0.060)
+                color3f inputs:subsurface_single_scattering_albedo = (0.634, 0.900, 0.240)
+            }
+        }
+        def Material "mat_6D906EB36567636C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_6F4B34AB37362889"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.343, 0.500, 0.109)
+                color3f inputs:subsurface_single_scattering_albedo = (0.712, 0.900, 0.348)
+            }
+        }
+        def Material "mat_709AB017541038EB"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.136, 0.039)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.399, 0.184)
+            }
+        }
+        def Material "mat_711096C910CBC6C8"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.323, 0.500, 0.222)
+                color3f inputs:subsurface_single_scattering_albedo = (0.685, 0.900, 0.542)
+            }
+        }
+        def Material "mat_72303853EEC6C820"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.365, 0.500, 0.114)
+                color3f inputs:subsurface_single_scattering_albedo = (0.739, 0.900, 0.356)
+            }
+        }
+        def Material "mat_7514AA7EADEF75E9"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.367, 0.132)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.741, 0.391)
+            }
+        }
+        def Material "mat_752EBFE1313834F8"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.349, 0.500, 0.194)
+                color3f inputs:subsurface_single_scattering_albedo = (0.719, 0.900, 0.497)
+            }
+        }
+        def Material "mat_77245DACD519BF67"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.410, 0.282)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.796, 0.629)
+            }
+        }
+        def Material "mat_783A5A574A0BC9B3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_78C4CE1EF9DFBC4C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.334, 0.500, 0.075)
+                color3f inputs:subsurface_single_scattering_albedo = (0.700, 0.900, 0.275)
+            }
+        }
+        def Material "mat_7BF5103F106B3FF5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.110)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.349)
+            }
+        }
+        def Material "mat_7E7BEEFCEEEA16A7"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.097)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.323)
+            }
+        }
+        def Material "mat_80AD74CE886C4A8C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.290, 0.500, 0.239)
+                color3f inputs:subsurface_single_scattering_albedo = (0.641, 0.900, 0.568)
+            }
+        }
+        def Material "mat_80B424A5D8C50CEE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.370, 0.249)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.746, 0.583)
+            }
+        }
+        def Material "mat_82638CC5034066B2"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.407, 0.271)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.792, 0.614)
+            }
+        }
+        def Material "mat_8307B8A4CFC35B55"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_85D54C7D8B9296FC"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.240, 0.500, 0.107)
+                color3f inputs:subsurface_single_scattering_albedo = (0.569, 0.900, 0.343)
+            }
+        }
+        def Material "mat_86372EB51F3B78D8"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.215, 0.500, 0.117)
+                color3f inputs:subsurface_single_scattering_albedo = (0.531, 0.900, 0.364)
+            }
+        }
+        def Material "mat_879BFF13D8821927"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.352, 0.500, 0.206)
+                color3f inputs:subsurface_single_scattering_albedo = (0.723, 0.900, 0.518)
+            }
+        }
+        def Material "mat_8BE555AF19399A95"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_8DD47F342D27CB09"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.172, 0.063)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.461, 0.247)
+            }
+        }
+        def Material "mat_8F018B355C8CA4B8"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.348, 0.500, 0.080)
+                color3f inputs:subsurface_single_scattering_albedo = (0.718, 0.900, 0.287)
+            }
+        }
+        def Material "mat_8F6238B14F642CDD"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.347, 0.500, 0.092)
+                color3f inputs:subsurface_single_scattering_albedo = (0.716, 0.900, 0.313)
+            }
+        }
+        def Material "mat_8F8A0807F6050601"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.246, 0.020)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.578, 0.109)
+            }
+        }
+        def Material "mat_90D388896DCACC4D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.339, 0.500, 0.276)
+                color3f inputs:subsurface_single_scattering_albedo = (0.705, 0.900, 0.620)
+            }
+        }
+        def Material "mat_9238A13136888227"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_9273F29382AD32B3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.258, 0.500, 0.057)
+                color3f inputs:subsurface_single_scattering_albedo = (0.595, 0.900, 0.232)
+            }
+        }
+        def Material "mat_93C70C627B5039CA"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.358, 0.500, 0.020)
+                color3f inputs:subsurface_single_scattering_albedo = (0.730, 0.900, 0.071)
+            }
+        }
+        def Material "mat_942A543A926488F9"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.295, 0.500, 0.176)
+                color3f inputs:subsurface_single_scattering_albedo = (0.647, 0.900, 0.468)
+            }
+        }
+        def Material "mat_9691E2F94D7BCFC4"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.281)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.628)
+            }
+        }
+        def Material "mat_9FDAEE1192B5689B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.232, 0.122)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.557, 0.373)
+            }
+        }
+        def Material "mat_A4EFD032EFF62741"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.164, 0.500, 0.084)
+                color3f inputs:subsurface_single_scattering_albedo = (0.448, 0.900, 0.296)
+            }
+        }
+        def Material "mat_A5D5243B120EC4BB"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.055)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.226)
+            }
+        }
+        def Material "mat_A65D1A34A7167CE6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.320, 0.165)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.681, 0.451)
+            }
+        }
+        def Material "mat_A6D33078060B70DE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.303, 0.500, 0.080)
+                color3f inputs:subsurface_single_scattering_albedo = (0.657, 0.900, 0.287)
+            }
+        }
+        def Material "mat_A742CA0D4CA3BFFA"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.201)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.509)
+            }
+        }
+        def Material "mat_A7D2748AC724B437"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.127)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.382)
+            }
+        }
+        def Material "mat_A86B21DD1C24D1D3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_AA44F8400C9D286B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_AA82FA3DA13AF43A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_AAA72E30A2925AC1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.330, 0.500, 0.217)
+                color3f inputs:subsurface_single_scattering_albedo = (0.694, 0.900, 0.535)
+            }
+        }
+        def Material "mat_AD4DF831E4BF2315"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.322, 0.500, 0.069)
+                color3f inputs:subsurface_single_scattering_albedo = (0.684, 0.900, 0.261)
+            }
+        }
+        def Material "mat_ADFDA38A27CAB54A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_B0358D44974DA0FD"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.339, 0.173)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.706, 0.464)
+            }
+        }
+        def Material "mat_B17F4E67950B7FA3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.392, 0.500, 0.155)
+                color3f inputs:subsurface_single_scattering_albedo = (0.772, 0.900, 0.432)
+            }
+        }
+        def Material "mat_B35347CB3717CD79"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.032)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.161)
+            }
+        }
+        def Material "mat_B38794203A0F2D7A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.317, 0.500, 0.194)
+                color3f inputs:subsurface_single_scattering_albedo = (0.678, 0.900, 0.497)
+            }
+        }
+        def Material "mat_B449EFDC5AF6AD10"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.115)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.359)
+            }
+        }
+        def Material "mat_B6CADBBB89B78F9C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.414, 0.238)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.800, 0.565)
+            }
+        }
+        def Material "mat_B7FE96AB2607843D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.409, 0.265)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.794, 0.605)
+            }
+        }
+        def Material "mat_B9F9578870E9814D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.337, 0.500, 0.095)
+                color3f inputs:subsurface_single_scattering_albedo = (0.704, 0.900, 0.319)
+            }
+        }
+        def Material "mat_BD4A3543195990A3"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.425, 0.282)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.813, 0.629)
+            }
+        }
+        def Material "mat_BF96E97ED2B2B244"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.140)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.405)
+            }
+        }
+        def Material "mat_C0EFC84D101DA488"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.391, 0.137)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.771, 0.400)
+            }
+        }
+        def Material "mat_C1963A0D24ADA53F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.276, 0.500, 0.188)
+                color3f inputs:subsurface_single_scattering_albedo = (0.620, 0.900, 0.489)
+            }
+        }
+        def Material "mat_C23A6A1D42BC2489"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.409, 0.151)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.794, 0.426)
+            }
+        }
+        def Material "mat_C4C0DCFE101403EE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.337, 0.500, 0.047)
+                color3f inputs:subsurface_single_scattering_albedo = (0.703, 0.900, 0.205)
+            }
+        }
+        def Material "mat_C99D531EA20656B4"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.338, 0.058)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.705, 0.234)
+            }
+        }
+        def Material "mat_CA6F803064F5FF31"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.325, 0.106)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.688, 0.342)
+            }
+        }
+        def Material "mat_CB50CDA4A8967248"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.304, 0.043)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.660, 0.194)
+            }
+        }
+        def Material "mat_CC21715D568862DE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.636)
+            }
+        }
+        def Material "mat_CCA01ABD11C6C746"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.077)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.280)
+            }
+        }
+        def Material "mat_CD975869C8F35A6C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.107)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.344)
+            }
+        }
+        def Material "mat_CDB8ED3ECEAF2339"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.201, 0.500, 0.049)
+                color3f inputs:subsurface_single_scattering_albedo = (0.510, 0.900, 0.211)
+            }
+        }
+        def Material "mat_CFA6805EEBCDB29A"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.204, 0.500, 0.055)
+                color3f inputs:subsurface_single_scattering_albedo = (0.513, 0.900, 0.226)
+            }
+        }
+        def Material "mat_D32921F59D8FC3FE"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.427, 0.367)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.815, 0.742)
+            }
+        }
+        def Material "mat_D4A1C5B99728A966"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.419, 0.240)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.806, 0.569)
+            }
+        }
+        def Material "mat_D60D750A1BC5DC41"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.420, 0.020)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.807, 0.096)
+            }
+        }
+        def Material "mat_D8EFB92B7F571C48"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.069, 0.500, 0.077)
+                color3f inputs:subsurface_single_scattering_albedo = (0.262, 0.900, 0.280)
+            }
+        }
+        def Material "mat_D901041CAF79F89E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.349, 0.500, 0.100)
+                color3f inputs:subsurface_single_scattering_albedo = (0.719, 0.900, 0.329)
+            }
+        }
+        def Material "mat_D90F6D7744A11DF5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.343, 0.026)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.711, 0.142)
+            }
+        }
+        def Material "mat_D9AA535EEE4ABB65"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.272, 0.500, 0.077)
+                color3f inputs:subsurface_single_scattering_albedo = (0.615, 0.900, 0.279)
+            }
+        }
+        def Material "mat_DFA7EC48F2C485F6"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.356, 0.057)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.727, 0.231)
+            }
+        }
+        def Material "mat_DFB8C044DE3BF48B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.325, 0.500, 0.076)
+                color3f inputs:subsurface_single_scattering_albedo = (0.688, 0.900, 0.276)
+            }
+        }
+        def Material "mat_E071C77381216F10"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.340, 0.245)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.707, 0.576)
+            }
+        }
+        def Material "mat_E2527E006C4A9D48"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.309, 0.072)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.667, 0.268)
+            }
+        }
+        def Material "mat_E261429D99E5C90F"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.102)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.333)
+            }
+        }
+        def Material "mat_E5239F097F324221"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.111)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.351)
+            }
+        }
+        def Material "mat_E544AA216D810A25"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.426, 0.223)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.814, 0.544)
+            }
+        }
+        def Material "mat_E683ACA929D0A760"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.299, 0.500, 0.033)
+                color3f inputs:subsurface_single_scattering_albedo = (0.653, 0.900, 0.163)
+            }
+        }
+        def Material "mat_E851CBE862F7E8C5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.350, 0.099)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.720, 0.327)
+            }
+        }
+        def Material "mat_EC80B99ACA9BCDA8"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.410, 0.286)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.795, 0.635)
+            }
+        }
+        def Material "mat_EC87D89B2EFC9B57"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.202)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.510)
+            }
+        }
+        def Material "mat_ECC5CDB7C03363D4"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.381, 0.500, 0.172)
+                color3f inputs:subsurface_single_scattering_albedo = (0.759, 0.900, 0.462)
+            }
+        }
+        def Material "mat_F0320D083852FB1D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.250, 0.070)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.584, 0.264)
+            }
+        }
+        def Material "mat_F232F073A1C479B5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.317, 0.500, 0.193)
+                color3f inputs:subsurface_single_scattering_albedo = (0.677, 0.900, 0.496)
+            }
+        }
+        def Material "mat_F2CC007F84C984B1"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.241, 0.500, 0.060)
+                color3f inputs:subsurface_single_scattering_albedo = (0.570, 0.900, 0.240)
+            }
+        }
+        def Material "mat_F405847EE0BE50C2"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.295, 0.500, 0.079)
+                color3f inputs:subsurface_single_scattering_albedo = (0.647, 0.900, 0.285)
+            }
+        }
+        def Material "mat_F48B9B4439EF71D5"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.356, 0.500, 0.174)
+                color3f inputs:subsurface_single_scattering_albedo = (0.727, 0.900, 0.465)
+            }
+        }
+        def Material "mat_F51ACAA33FD4855D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.354, 0.160)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.725, 0.442)
+            }
+        }
+        def Material "mat_F72846F27F760F04"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.338, 0.108)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.704, 0.345)
+            }
+        }
+        def Material "mat_F897E8EBEAA2383D"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.339, 0.500, 0.223)
+                color3f inputs:subsurface_single_scattering_albedo = (0.706, 0.900, 0.543)
+            }
+        }
+        def Material "mat_FA49214B59A9BD3B"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.370, 0.500, 0.287)
+                color3f inputs:subsurface_single_scattering_albedo = (0.746, 0.900, 0.636)
+            }
+        }
+        def Material "mat_FD9A24BA08D81DAB"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.500, 0.342, 0.144)
+                color3f inputs:subsurface_single_scattering_albedo = (0.900, 0.709, 0.414)
+            }
+        }
+        def Material "mat_FE439F836EFCC57E"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.252, 0.500, 0.040)
+                color3f inputs:subsurface_single_scattering_albedo = (0.586, 0.900, 0.187)
+            }
+        }
+        def Material "mat_FEA5AFFCEE584DFA"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.053)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.221)
+            }
+        }
+        def Material "mat_FF6801197A1F5F3C"
+        {
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @AperturePBR_Opacity.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "AperturePBR_Opacity"
+                float inputs:reflection_roughness_constant = 1
+                float inputs:subsurface_measurement_distance = 1
+                color3f inputs:subsurface_transmittance_color = (0.397, 0.500, 0.077)
+                color3f inputs:subsurface_single_scattering_albedo = (0.779, 0.900, 0.280)
+            }
+        }
+    }
+}

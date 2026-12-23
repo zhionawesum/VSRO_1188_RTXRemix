@@ -26,5 +26,7 @@ if (Test-Path -LiteralPath $trex) {
         if (-not (Get-ChildItem -LiteralPath $d.FullName -Force)) { Remove-Item -LiteralPath $d.FullName -Force }
     }
 }
+$leaves = Join-Path $GameDir 'rtx-remix\mods\vsro_foliage'
+if ((Test-Path -LiteralPath $leaves) -and -not (Get-ChildItem -LiteralPath $leaves -Force)) { Remove-Item -LiteralPath $leaves -Force }
 Remove-Item -LiteralPath $manifest -Force
 Write-Host 'RTX Remix removed. rtx.conf, vsro_compat.ini and the rtx-remix folder were kept, if present.'

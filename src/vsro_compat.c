@@ -32,14 +32,16 @@ static int isScreen(IDirect3DSurface9 *s, const D3DSURFACE_DESC *b) {
     if (SUCCEEDED(IDirect3DSurface9_GetContainer(s, &IID_IDirect3DTexture9, (void**)&own)) && own) { IDirect3DTexture9_Release(own); return 0; }
     return SUCCEEDED(IDirect3DSurface9_GetDesc(s, &a)) && a.Width == b->Width && a.Height == b->Height;
 }
+static float g_widen; // the face picture is square, but the client draws it in the shape of the window: on a wide screen it gets squeezed
 static int g_onScreen = 1; // is the client drawing the main view, or an off-screen picture such as a reflection?
 static HRESULT setSceneTarget(IDirect3DDevice9 *d, DWORD i, IDirect3DSurface9 *s) {
     D3DSURFACE_DESC a, b; IDirect3DSurface9 *bb = NULL; IDirect3DTexture9 *own = NULL; HRESULT r;
-    if (!i) g_onScreen = 1;
+    if (!i) { g_onScreen = 1; g_widen = 0.f; }
     if (i || !s || FAILED(IDirect3DSurface9_GetContainer(s, &IID_IDirect3DTexture9, (void**)&own)) || !own) return o.SetRenderTarget(d, i, s);
     IDirect3DTexture9_Release(own);
     if (FAILED(IDirect3DSurface9_GetDesc(s, &a)) || !backBufferDesc(d, &b, &bb)) return o.SetRenderTarget(d, i, s);
     g_onScreen = a.Width == b.Width && a.Height == b.Height;
+    if (!i && a.Width == a.Height && a.Width <= 256 && b.Height) g_widen = (float)b.Width / (float)b.Height;
     r = o.SetRenderTarget(d, i, g_onScreen ? bb : s);
     IDirect3DSurface9_Release(bb); return r;
 }
@@ -232,10 +234,11 @@ static void startOptions(void) { // needs exposeRemixApi = True in .trex\bridge.
     RemixInfo info = { 1, NULL, (6ULL << 16) | 5 }; void *api[64] = { 0 }; int (WINAPI *init)(const RemixInfo*, void*) = (void*)GetProcAddress(g_real, "remixapi_InitializeLibrary");
     if (init && !init(&info, api)) g_setOption = (int (WINAPI*)(const char*, const char*))api[10];
 }
+static float g_fadeMin = 1e9f;
 static void keepFade(void) {
     static float sent; float v = g_distOk ? *VIEW_OBJ : 0.f; char a[32], b[32];
     if (!g_setOption || !(v >= 100.f && v <= 20000.f) || v == sent) return;
-    sent = v; wsprintfA(a, "%d", (int)(v * 0.55f)); wsprintfA(b, "%d", (int)(v * 0.96f));
+    sent = v; g_fadeMin = v * 0.5f; wsprintfA(a, "%d", (int)g_fadeMin); wsprintfA(b, "%d", (int)(v * 0.87f)); // buildings appear at about 0.88 of the distance
     g_setOption("rtx.viewDistance.distanceFadeMax", b); g_setOption("rtx.viewDistance.distanceFadeMin", a); g_setOption("rtx.viewDistance.distanceFadeMax", b);
 }
 static void drawPanel(IDirect3DDevice9 *d) {
@@ -397,6 +400,11 @@ static void noteGlow(IDirect3DDevice9 *d, UINT first, UINT nv, UINT prims) {
         IDirect3DVertexBuffer9_Unlock(vb); }
     IDirect3DVertexBuffer9_Release(vb);
 }
+static void glowAt(const D3DMATRIX *w, float y, float size, float power) { // red light around a red egg
+    Glow *h; if (!g_onScreen || g_nglows == COUNT(g_glows)) return;
+    h = &g_glows[g_nglows++]; memset(h, 0, sizeof *h); h->w = power; h->size = size; h->c[0] = 1.f; h->c[1] = 0.10f; h->c[2] = 0.06f;
+    for (int g = 0; g < 3; g++) h->p[g] = (y * w->m[1][g] + w->m[3][g]) * power;
+}
 static int cmpGlow(const void *a, const void *b) { float x = ((const Glow*)a)->rank, y = ((const Glow*)b)->rank; return x > y ? -1 : x < y; }
 static void addGlows(const float *cam) {
     for (unsigned i = 0; i < g_nglows; i++) { Glow *h = &g_glows[i]; float r = 1.f; for (int g = 0; g < 3; g++) { h->p[g] /= h->w; r += (h->p[g] - cam[g]) * (h->p[g] - cam[g]); } h->rank = r > LAMP_RANGE * LAMP_RANGE ? 0.f : (h->w < 1.f ? h->w * h->w : powf(h->w, 0.72f)) / r; } // brightness as seen from the camera
@@ -518,9 +526,10 @@ static HRESULT WINAPI hDP(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, UINT start, U
 // Translate them to vs_3_0 on creation: output the posed normal in world space and take the direction out of the baked light.
 #define VS_WORLD 200 // constants added for the translated shaders: the rows of the normal matrix, then the baked light amount
 #define FLAT_LIGHT 0.25f // average of max(0, N.L)
-static struct { IDirect3DVertexShader9 *vs; int shiny; } g_vs[256]; static unsigned g_nvs; static float g_world[16];
-static int g_blue; static IDirect3DVertexBuffer9 *g_window; // the current draw is a window that is lit: a copy just in front of it
+static struct { IDirect3DVertexShader9 *vs, *plain; int shiny, moving; } g_vs[256]; static unsigned g_nvs; static float g_world[16]; static int g_moving; // the shader of this draw had a texture matrix
+static DWORD g_tint; static int g_masked; static UINT g_glowFrom, g_glowTris; static IDirect3DVertexBuffer9 *g_window; // the current draw is a window that is lit: a copy just in front of it
 static D3DMATRIX g_mat; static int g_bulb; // world matrix of the current draw; is it the glass of a lamp that is on?
+static IDirect3DVertexShader9 *g_plain; static struct Mesh *g_mesh; static struct Buffer *g_meshBuf; // for the glow of enhanced items
 static int g_shiny; // the current draw uses a shiny shader, see below
 
 static unsigned regType(DWORD t) { return ((t >> 28) & 7) | ((t >> 8) & 0x18); }
@@ -530,7 +539,11 @@ static unsigned regType(DWORD t) { return ((t >> 28) & 7) | ((t >> 8) & 0x18); }
 // Shiny shaders put a reflection image in texture slot 0 and the real texture in slot 1. Remix only uses slot 0, so *shiny swaps the coordinates
 // here and drawShiny does the same with the textures.
 // Returns a malloc'ed vs_3_0 program, or NULL when the shader is not one this code understands.
-static DWORD *translateShader(const DWORD *in, int *shiny) {
+// Moving textures (fountains, flags): the client moves them with a 3x3 matrix in c23 of its shader. Remix reads texture coordinates
+// again only when the corners of a mesh move, so on standing objects the texture stood still. Leave the matrix out of the shader
+// (*moving) and hand it to Remix as a texture matrix, which it reads for every frame.
+#define VS_UV 23
+static DWORD *translateShader(const DWORD *in, int *shiny, int swap, int *moving) {
     enum { O_POS, O_COLOR0, O_COLOR1, O_FOG, O_NORMAL, O_TEX };
     static const BYTE outUsage[] = { D3DDECLUSAGE_POSITION, D3DDECLUSAGE_COLOR, D3DDECLUSAGE_COLOR, D3DDECLUSAGE_FOG, D3DDECLUSAGE_NORMAL, D3DDECLUSAGE_TEXCOORD, D3DDECLUSAGE_TEXCOORD, D3DDECLUSAGE_TEXCOORD, D3DDECLUSAGE_TEXCOORD };
     static const BYTE outIndex[] = { 0, 0, 1, 0, 0, 0, 1, 2, 3 };
@@ -550,10 +563,10 @@ static DWORD *translateShader(const DWORD *in, int *shiny) {
         while (k < i && in[k] & 0x80000000u) k++;
     }
     if (!hasNormal) goto fail;
-    *shiny = (used >> O_TEX & 3) == 3 && texSrc[0] != uv && texSrc[1] == uv;
+    *shiny = (used >> O_TEX & 3) == 3 && texSrc[0] != uv && texSrc[1] == uv; *moving = 0;
     out[n++] = D3DVS_VERSION(3, 0);
     for (unsigned u = 0; u < sizeof outUsage; u++) if (used >> u & 1) {
-        out[n++] = D3DSIO_DCL | 2u << 24; out[n++] = 0x80000000u | outUsage[u] | (DWORD)(outIndex[u] ^ (*shiny && (u == O_TEX || u == O_TEX + 1))) << 16; out[n++] = REG(D3DSPR_OUTPUT, u) | (u == O_FOG ? 1u << 16 : ALL_COMPONENTS); }
+        out[n++] = D3DSIO_DCL | 2u << 24; out[n++] = 0x80000000u | outUsage[u] | (DWORD)(outIndex[u] ^ (*shiny && swap && (u == O_TEX || u == O_TEX + 1))) << 16; out[n++] = REG(D3DSPR_OUTPUT, u) | (u == O_FOG ? 1u << 16 : ALL_COMPONENTS); }
     for (DWORD k = 1; k < i; ) {
         DWORD op = in[k] & 0xFFFF, a[8], na = 0, len = 0, head;
         if (op == D3DSIO_COMMENT) { k += 1 + ((in[k] >> 16) & 0x7FFF); continue; }
@@ -567,6 +580,7 @@ static DWORD *translateShader(const DWORD *in, int *shiny) {
             out[n++] = D3DSIO_M3x3 | 3u << 24; out[n++] = REG(D3DSPR_OUTPUT, O_NORMAL) | 7u << 16; out[n++] = a[1]; out[n++] = REG(D3DSPR_CONST, VS_WORLD) | NO_SWIZZLE;
             out[n++] = D3DSIO_MOV | 2u << 24; out[n++] = a[0]; out[n++] = REG(D3DSPR_CONST, VS_WORLD + 3) | NO_SWIZZLE;
             continue; }
+        if (op == D3DSIO_M3x3 && na == 3 && !*shiny && regType(a[0]) == D3DSPR_TEXCRDOUT && !(a[0] & 0x7FF) && regType(a[2]) == D3DSPR_CONST && (a[2] & 0x7FF) == VS_UV && !(a[2] & D3DSHADER_ADDRMODE_RELATIVE)) { op = D3DSIO_MOV; na = 2; *moving = 1; }
         head = n++;
         for (DWORD q = 0; q < na; q++) { DWORD t = a[q]; unsigned ty = regType(t), r = t & 0x7FF;
             if (!q) { DWORD m = t & 0x0FFF0000u; // destination: write mask and modifiers stay
@@ -585,15 +599,19 @@ fail:
     free(out); return NULL;
 }
 static HRESULT WINAPI hCreateVertexShader(IDirect3DDevice9 *d, const DWORD *code, IDirect3DVertexShader9 **out) {
-    int shiny = 0; DWORD *t = code && out && g_nvs < COUNT(g_vs) ? translateShader(code, &shiny) : NULL;
+    int shiny = 0, moving = 0; DWORD *t = code && out && g_nvs < COUNT(g_vs) ? translateShader(code, &shiny, 1, &moving) : NULL;
     if (t) { HRESULT hr = o.CreateVertexShader(d, t, out); free(t);
-        if (SUCCEEDED(hr) && *out) { for (unsigned i = 0; i < g_nvs; i++) if (g_vs[i].vs == *out) { g_vs[i].shiny = shiny; return hr; } g_vs[g_nvs].shiny = shiny; g_vs[g_nvs++].vs = *out; IDirect3DVertexShader9_AddRef(*out); return hr; } }
+        if (SUCCEEDED(hr) && *out) { unsigned i = 0; while (i < g_nvs && g_vs[i].vs != *out) i++;
+            if (i == g_nvs) { g_nvs++; g_vs[i].vs = *out; IDirect3DVertexShader9_AddRef(*out); }
+            g_vs[i].shiny = shiny; g_vs[i].moving = moving; if (g_vs[i].plain) { IDirect3DVertexShader9_Release(g_vs[i].plain); g_vs[i].plain = NULL; }
+            if (shiny && (t = translateShader(code, &shiny, 0, &moving))) { if (FAILED(o.CreateVertexShader(d, t, &g_vs[i].plain))) g_vs[i].plain = NULL; free(t); }
+            return hr; } }
     return o.CreateVertexShader(d, code, out);
 }
 static void sendNormalMatrix(IDirect3DDevice9 *d, IDirect3DVertexShader9 *vs) {
     static unsigned last; D3DMATRIX w; float c[16];
     if (!(last < g_nvs && g_vs[last].vs == vs)) { unsigned i = 0; while (i < g_nvs && g_vs[i].vs != vs) i++; if (i == g_nvs) return; last = i; }
-    g_shiny = g_vs[last].shiny;
+    g_shiny = g_vs[last].shiny; g_moving = g_vs[last].moving; g_plain = g_vs[last].plain;
     o.GetTransform(d, D3DTS_WORLD, &w); g_mat = w;
     for (int i = 0; i < 3; i++) { for (int k = 0; k < 3; k++) c[i * 4 + k] = w.m[k][i]; c[i * 4 + 3] = 0.f; }
     for (int i = 12; i < 16; i++) c[i] = FLAT_LIGHT;
@@ -607,7 +625,7 @@ static void sendNormalMatrix(IDirect3DDevice9 *d, IDirect3DVertexShader9 *vs) {
 #define LAYER_GAP 0.15f
 #define MAX_LAYER 4
 typedef struct Mesh { struct Mesh *next; INT base; UINT min, nv, start, prims, ntri; int alpha, layer, builtLayer; unsigned long long *tri; IDirect3DVertexBuffer9 *copy, *glow; const LampMesh *lamp; } Mesh;
-typedef struct { IDirect3DVertexBuffer9 *vb; UINT stride, normal; int usable, skinned; Mesh *meshes; } Buffer;
+typedef struct Buffer { IDirect3DVertexBuffer9 *vb; UINT stride, normal; int usable, skinned; Mesh *meshes; } Buffer;
 #define MAX_BUFFERS 16384 // table size, a power of two; at most three quarters are used
 static Buffer *g_buf; static unsigned g_nbuf, g_purgeAt = 512;
 
@@ -689,6 +707,28 @@ static void movedCopy(IDirect3DDevice9 *d, Buffer *b, Mesh *m, int layer, IDirec
 typedef struct { unsigned long long key; UINT v; } Corner;
 static int cmpCorner(const void *a, const void *b) { const Corner *x = a, *y = b; return x->key != y->key ? (x->key < y->key ? -1 : 1) : x->v < y->v ? -1 : x->v > y->v; }
 static float dot3(const float *a, const float *b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+// Leaves: the client's trees have every normal pointing straight up, which suited its flat lighting. With path tracing they would only react to
+// light from above, so let them point away from the middle of the crown. Grass is low and keeps the normals of the ground it stands on.
+static int foliageNormals(const BYTE *v, UINT st, UINT nrm, UINT nv, const WORD *x, UINT min, UINT prims, float (*r)[3]) {
+    float lo[3] = { 1e9f, 1e9f, 1e9f }, hi[3] = { -1e9f, -1e9f, -1e9f }, c[3], flat = 0.f, all = 0.f, w, h; UINT up = 0;
+    for (UINT i = 0; i < nv; i++) { const float *p = (const float*)(v + i * st), *n = (const float*)(v + i * st + nrm); if (n[1] > 0.98f) up++; for (int k = 0; k < 3; k++) { lo[k] = fminf(lo[k], p[k]); hi[k] = fmaxf(hi[k], p[k]); } }
+    w = fmaxf(hi[0] - lo[0], hi[2] - lo[2]); h = hi[1] - lo[1];
+    if (nv < 12 || up * 10 < nv * 9 || h < 12.f || w > h * 5.f) return 0;
+    for (UINT i = 0; i < prims; i++) { UINT a = x[i * 3] - min, b = x[i * 3 + 1] - min, q = x[i * 3 + 2] - min; const float *A, *B, *C; float e[3], f[3], n[3];
+        if (a >= nv || b >= nv || q >= nv) continue;
+        A = (const float*)(v + a * st); B = (const float*)(v + b * st); C = (const float*)(v + q * st);
+        for (int k = 0; k < 3; k++) { e[k] = B[k] - A[k]; f[k] = C[k] - A[k]; }
+        n[0] = e[1] * f[2] - e[2] * f[1]; n[1] = e[2] * f[0] - e[0] * f[2]; n[2] = e[0] * f[1] - e[1] * f[0]; flat += fabsf(n[1]); all += sqrtf(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]); }
+    if (!(all > 0.f) || flat > all * 0.75f) return 0; // lies flat: a floor or a sign, the normals are right
+    for (int k = 0; k < 3; k++) c[k] = (lo[k] + hi[k]) * 0.5f;
+    c[1] -= h * 0.2f;
+    for (UINT i = 0; i < nv; i++) { const float *p = (const float*)(v + i * st); float q[3] = { (p[0] - c[0]) / w, (p[1] - c[1]) / h, (p[2] - c[2]) / w }, l = sqrtf(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]) + 1e-6f;
+        for (int k = 0; k < 3; k++) q[k] /= l;
+        // half outward, half up, and a little different for every leaf: real leaves face many ways, which softens the light
+        for (int k = 0; k < 3; k++) q[k] = q[k] * 0.55f + (float)((int)(pointKey(p) >> (k * 12) & 1023) - 512) * (0.2f / 512.f);
+        q[1] += 0.55f; l = sqrtf(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]) + 1e-6f; for (int k = 0; k < 3; k++) r[i][k] = q[k] / l; }
+    return 1;
+}
 static void smoothMesh(IDirect3DDevice9 *d, Buffer *b, Mesh *m) {
     IDirect3DIndexBuffer9 *ib = NULL; D3DINDEXBUFFER_DESC id; const WORD *x; void *p; UINT st = b->stride, off = (m->base + m->min) * st, size = m->nv * st; int changed = 0;
     BYTE *v = malloc(size); float *w = calloc(m->nv, sizeof *w), (*r)[3] = malloc(m->nv * sizeof *r); Corner *c = malloc(m->nv * sizeof *c);
@@ -699,6 +739,7 @@ static void smoothMesh(IDirect3DDevice9 *d, Buffer *b, Mesh *m) {
 #define NRM(i) ((float*)(v + (i) * st + b->normal))
     if (FAILED(IDirect3DIndexBuffer9_Lock(ib, m->start * 2, m->prims * 6, &p, D3DLOCK_READONLY))) goto done;
     x = p;
+    if (m->alpha && !b->skinned && foliageNormals(v, st, b->normal, m->nv, x, m->min, m->prims, r)) { IDirect3DIndexBuffer9_Unlock(ib); changed = 1; goto write; }
     for (UINT i = 0; i < m->prims; i++) { UINT k[3]; float e[3][3], len[3], n[3], area; int ok = 1;
         for (int q = 0; q < 3; q++) { k[q] = x[i * 3 + q] - m->min; if (k[q] >= m->nv) ok = 0; }
         if (!ok) continue;
@@ -716,6 +757,7 @@ static void smoothMesh(IDirect3DDevice9 *d, Buffer *b, Mesh *m) {
             l = sqrtf(dot3(s, s)); if (!(l > 0.f)) continue;
             for (int q = 0; q < 3; q++) r[c[g].v][q] = s[q] / l;
             if (dot3(r[c[g].v], a) < 0.9998f) changed = 1; } }
+write:
     if (changed) { for (UINT i = 0; i < m->nv; i++) memcpy(NRM(i), r[i], 12);
         if (SUCCEEDED(IDirect3DVertexBuffer9_Lock(b->vb, off, size, &p, 0))) { memcpy(p, v, size); IDirect3DVertexBuffer9_Unlock(b->vb); } }
 done:
@@ -753,10 +795,33 @@ static Mesh *upperLayer(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT base, UINT 
             if (up->layer <= low->layer) up->layer = low->layer + 1 < MAX_LAYER ? low->layer + 1 : MAX_LAYER; }
         m->next = b->meshes; b->meshes = m;
     }
+    g_mesh = m; g_meshBuf = b;
     if (m->lamp) { if (m->lamp->count) noteLamp(m->lamp, &g_mat); else g_bulb = g_lampPower > 0.f; }
     if (m->layer != m->builtLayer) { m->builtLayer = m->layer; movedCopy(d, b, m, m->layer, &m->copy); if (m->glow) { IDirect3DVertexBuffer9_Release(m->glow); m->glow = NULL; } }
-    if (m->lamp && m->lamp->count && ((g_blue = kLampLights[m->lamp->first].kind == 5) || (kLampLights[m->lamp->first].kind == 4 && g_lampPower > 0.f))) { if (!m->glow) movedCopy(d, b, m, m->layer + 1, &m->glow); g_window = m->glow; }
+    if (m->lamp && m->lamp->count && (kLampLights[m->lamp->first].kind > 4 || (kLampLights[m->lamp->first].kind == 4 && g_lampPower > 0.f))) { const LampLight *l = &kLampLights[m->lamp->first]; float p = g_lampPower * 255.f;
+        g_tint = l->kind == 4 ? D3DCOLOR_XRGB((int)p, (int)(p * 0.78f), (int)(p * 0.48f)) : l->kind == 5 ? D3DCOLOR_XRGB(22, 60, 115) : D3DCOLOR_XRGB(190, 60, 60);
+        if (l->kind == 6) glowAt(&g_mat, l->z, l->z * 0.25f, l->z * 6.f);
+        g_masked = l->kind == 4; // the alpha of a window texture marks the glass
+        g_glowFrom = l->kind == 6 ? (UINT)l->x : 0; g_glowTris = l->kind == 6 ? (UINT)l->y : prims;
+        if (!m->glow) movedCopy(d, b, m, m->layer + 1, &m->glow); g_window = m->glow; }
     return m->copy ? m : NULL;
+}
+// Items enhanced to +3 and up: the client adds a moving vein texture (slot 0, coloured by the texture factor) to the item. Drawn here as a glowing copy in front.
+static void drawVeins(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, UINT m, UINT nv, UINT start, UINT n) {
+    static const struct { D3DRENDERSTATETYPE type; DWORD value; } k[] = { { D3DRS_ALPHABLENDENABLE, TRUE }, { D3DRS_SRCBLEND, D3DBLEND_ONE }, { D3DRS_DESTBLEND, D3DBLEND_ONE }, { D3DRS_ZWRITEENABLE, FALSE }, { D3DRS_ALPHATESTENABLE, FALSE } };
+    DWORD old[COUNT(k)], op; IDirect3DVertexShader9 *vs = NULL; IDirect3DVertexBuffer9 *vb = NULL; UINT off = 0, st = 0;
+    if (!g_plain || !g_mesh) return;
+    if (!g_mesh->glow) movedCopy(d, g_meshBuf, g_mesh, g_mesh->layer + 1, &g_mesh->glow);
+    if (!g_mesh->glow) return;
+    o.GetVertexShader(d, &vs); o.GetStreamSource(d, 0, &vb, &off, &st); o.GetTextureStageState(d, 1, D3DTSS_COLOROP, &op);
+    for (unsigned i = 0; i < COUNT(k); i++) { o.GetRenderState(d, k[i].type, &old[i]); o.SetRenderState(d, k[i].type, k[i].value); }
+    o.SetTextureStageState(d, 0, D3DTSS_COLOROP, D3DTOP_MODULATE4X); // twice the client's 2X, to stand out in a bright scene
+    o.SetTextureStageState(d, 1, D3DTSS_COLOROP, D3DTOP_DISABLE); o.SetVertexShader(d, g_plain); o.SetStreamSource(d, 0, g_mesh->glow, 0, st);
+    o.DrawIndexedPrimitive(d, t, -(INT)m, m, nv, start, n);
+    o.SetStreamSource(d, 0, vb, off, st); o.SetVertexShader(d, vs); o.SetTextureStageState(d, 1, D3DTSS_COLOROP, op); o.SetTextureStageState(d, 0, D3DTSS_COLOROP, D3DTOP_MODULATE2X);
+    for (unsigned i = 0; i < COUNT(k); i++) o.SetRenderState(d, k[i].type, old[i]);
+    if (vs) IDirect3DVertexShader9_Release(vs);
+    if (vb) IDirect3DVertexBuffer9_Release(vb);
 }
 static HRESULT drawShiny(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, UINT nv, UINT start, UINT n) {
     static const struct { DWORD stage; D3DTEXTURESTAGESTATETYPE type; DWORD value; } k[] = { { 0, D3DTSS_COLOROP, D3DTOP_MODULATE2X }, { 0, D3DTSS_COLORARG1, D3DTA_TEXTURE }, { 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE },
@@ -767,6 +832,7 @@ static HRESULT drawShiny(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m,
     if (t1) o.SetTexture(d, 0, t1);
     hr = o.DrawIndexedPrimitive(d, t, b, m, nv, start, n);
     if (t1) { for (unsigned i = 0; i < COUNT(k); i++) o.SetTextureStageState(d, k[i].stage, k[i].type, old[i]); o.SetTexture(d, 0, t0); IDirect3DBaseTexture9_Release(t1); }
+    if (t0 && t1 && old[3] == D3DTOP_ADD) drawVeins(d, t, m, nv, start, n);
     if (t0) IDirect3DBaseTexture9_Release(t0);
     return hr;
 }
@@ -779,22 +845,46 @@ static HRESULT drawBulb(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, 
     for (unsigned i = 0; i < COUNT(k); i++) o.SetRenderState(d, k[i].type, old[i]);
     return hr;
 }
+// Many panes are painted blue, which turns green in warm light. This makes a grey copy of a window texture with a glass mask (DXT3);
+// textures without a mask, such as stained glass, keep their colours. Only the two end colours of each 4x4 block have to change.
+static WORD grey565(WORD v) { float c[3], l; unpack565(v, c); l = 0.5f * fmaxf(c[0], fmaxf(c[1], c[2])) + (c[0] + c[1] + c[2]) / 6.f; return (WORD)((int)(l * 31.f + 0.5f) << 11 | (int)(l * 63.f + 0.5f) << 5 | (int)(l * 31.f + 0.5f)); }
+static IDirect3DTexture9 *greyWindow(IDirect3DDevice9 *d, IDirect3DBaseTexture9 *tex) {
+    static struct { IDirect3DBaseTexture9 *tex; IDirect3DTexture9 *grey; } made[256]; static unsigned n; unsigned k; D3DSURFACE_DESC q; D3DLOCKED_RECT a, b; IDirect3DTexture9 *t = (IDirect3DTexture9*)tex, *r = NULL; int levels;
+    for (k = 0; k < n; k++) if (made[k].tex == tex) return made[k].grey;
+    if (n == COUNT(made)) return NULL;
+    if (IDirect3DBaseTexture9_GetType(tex) == D3DRTYPE_TEXTURE && SUCCEEDED(IDirect3DTexture9_GetLevelDesc(t, 0, &q)) && q.Format == D3DFMT_DXT3) {
+        levels = IDirect3DTexture9_GetLevelCount(t);
+        if (FAILED(o.CreateTexture(d, q.Width, q.Height, levels, 0, D3DFMT_DXT3, D3DPOOL_MANAGED, &r, NULL))) r = NULL;
+        for (int l = 0; r && l < levels; l++) { int ok = 0;
+            if (SUCCEEDED(IDirect3DTexture9_GetLevelDesc(t, l, &q)) && SUCCEEDED(IDirect3DTexture9_LockRect(t, l, &a, NULL, D3DLOCK_READONLY))) {
+                if (SUCCEEDED(IDirect3DTexture9_LockRect(r, l, &b, NULL, 0))) { UINT w = (q.Width + 3) / 4 * 16;
+                    for (UINT y = 0; y < (q.Height + 3) / 4; y++) { BYTE *p = (BYTE*)b.pBits + y * b.Pitch; memcpy(p, (BYTE*)a.pBits + y * a.Pitch, w);
+                        for (UINT x = 8; x < w; x += 16) { WORD e[2]; memcpy(e, p + x, 4); e[0] = grey565(e[0]); e[1] = grey565(e[1]); memcpy(p + x, e, 4); } }
+                    IDirect3DTexture9_UnlockRect(r, l); ok = 1; }
+                IDirect3DTexture9_UnlockRect(t, l); }
+            if (!ok) { IDirect3DTexture9_Release(r); r = NULL; } } }
+    IDirect3DBaseTexture9_AddRef(tex); made[n].tex = tex; made[n++].grey = r;
+    return r;
+}
 // The light of a window: the same picture again, additive and tinted, just in front of it.
-static void drawWindow(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, UINT m, UINT nv, UINT start, UINT n) {
+static void drawWindow(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, UINT m, UINT nv, UINT start) {
     static const struct { D3DRENDERSTATETYPE type; DWORD value; } k[] = { { D3DRS_ALPHABLENDENABLE, TRUE }, { D3DRS_SRCBLEND, D3DBLEND_ONE }, { D3DRS_DESTBLEND, D3DBLEND_ONE }, { D3DRS_ZWRITEENABLE, FALSE }, { D3DRS_TEXTUREFACTOR, 0 } };
-    static const D3DTEXTURESTAGESTATETYPE ts[] = { D3DTSS_COLOROP, D3DTSS_COLORARG1, D3DTSS_COLORARG2 }; static const DWORD tv[] = { D3DTOP_MODULATE4X, D3DTA_TEXTURE, D3DTA_TFACTOR };
-    DWORD old[COUNT(k)], ot[3]; IDirect3DVertexBuffer9 *vb = NULL; UINT off = 0, st = 0; float p = g_lampPower * 255.f;
+    static const D3DTEXTURESTAGESTATETYPE ts[] = { D3DTSS_COLOROP, D3DTSS_COLORARG1, D3DTSS_COLORARG2, D3DTSS_ALPHAOP, D3DTSS_ALPHAARG1 }; static const DWORD tv[] = { D3DTOP_MODULATE4X, D3DTA_TEXTURE, D3DTA_TFACTOR, D3DTOP_SELECTARG1, D3DTA_TEXTURE };
+    DWORD old[COUNT(k)], ot[COUNT(ts)]; IDirect3DVertexBuffer9 *vb = NULL; UINT off = 0, st = 0;
+    IDirect3DBaseTexture9 *t0 = NULL; IDirect3DTexture9 *grey = NULL;
+    if (g_masked) { o.GetTexture(d, 0, &t0); if (t0 && (grey = greyWindow(d, t0))) { float p = g_lampPower * 255.f; o.SetTexture(d, 0, (IDirect3DBaseTexture9*)grey); g_tint = D3DCOLOR_XRGB((int)p, (int)(p * 0.62f), (int)(p * 0.26f)); } }
     o.GetStreamSource(d, 0, &vb, &off, &st);
-    for (unsigned i = 0; i < COUNT(k); i++) { o.GetRenderState(d, k[i].type, &old[i]); o.SetRenderState(d, k[i].type, i == 4 ? g_blue ? D3DCOLOR_XRGB(22, 60, 115) : D3DCOLOR_ARGB(255, (int)p, (int)(p * 0.68f), (int)(p * 0.32f)) : k[i].value); }
-    for (int i = 0; i < 3; i++) { o.GetTextureStageState(d, 0, ts[i], &ot[i]); o.SetTextureStageState(d, 0, ts[i], tv[i]); }
+    for (unsigned i = 0; i < COUNT(k); i++) { o.GetRenderState(d, k[i].type, &old[i]); o.SetRenderState(d, k[i].type, i == 4 ? g_tint : i == 1 && g_masked ? D3DBLEND_SRCALPHA : k[i].value); }
+    for (unsigned i = 0; i < COUNT(ts); i++) { o.GetTextureStageState(d, 0, ts[i], &ot[i]); o.SetTextureStageState(d, 0, ts[i], tv[i]); }
     o.SetStreamSource(d, 0, g_window, 0, st);
-    o.DrawIndexedPrimitive(d, t, -(INT)m, m, nv, start, n);
+    o.DrawIndexedPrimitive(d, t, -(INT)m, m, nv, start + g_glowFrom * 3, g_glowTris);
+    if (grey) o.SetTexture(d, 0, t0);
+    if (t0) IDirect3DBaseTexture9_Release(t0);
     o.SetStreamSource(d, 0, vb, off, st); if (vb) IDirect3DVertexBuffer9_Release(vb);
-    for (int i = 0; i < 3; i++) o.SetTextureStageState(d, 0, ts[i], ot[i]);
+    for (unsigned i = 0; i < COUNT(ts); i++) o.SetTextureStageState(d, 0, ts[i], ot[i]);
     for (unsigned i = 0; i < COUNT(k); i++) o.SetRenderState(d, k[i].type, old[i]);
 }
-static HRESULT drawMesh(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, UINT nv, UINT start, UINT n) {
-    UINT stride = 0; g_shiny = g_bulb = 0; g_window = NULL; Mesh *up = upperLayer(d, t, b, m, nv, start, n, &stride);
+static HRESULT drawStill(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, UINT nv, UINT start, UINT n, Mesh *up, UINT stride) {
     if (g_shiny) return drawShiny(d, t, b, m, nv, start, n);
     if (g_bulb) return drawBulb(d, t, b, m, nv, start, n);
     if (up) {
@@ -808,9 +898,58 @@ static HRESULT drawMesh(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, 
     }
     COMPAT_DRAW(o.DrawIndexedPrimitive(d, t, b, m, nv, start, n));
 }
+static HRESULT drawMesh(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, UINT nv, UINT start, UINT n) {
+    UINT stride = 0; g_shiny = g_bulb = g_moving = 0; g_window = NULL; g_plain = NULL; g_mesh = NULL; Mesh *up = upperLayer(d, t, b, m, nv, start, n, &stride);
+    float c[3][4]; D3DMATRIX uv = {{{ 0 }}}, old; DWORD flags; HRESULT hr; IDirect3DVertexShader9 *vs = NULL;
+    if (g_widen > 0.f && SUCCEEDED(o.GetVertexShader(d, &vs)) && vs && SUCCEEDED(o.GetVertexShaderConstantF(d, 0, c[0], 1))) { // c0: how far right on the picture
+        IDirect3DVertexShader9_Release(vs); for (int i = 0; i < 4; i++) c[1][i] = c[0][i] * g_widen;
+        o.SetVertexShaderConstantF(d, 0, c[1], 1); hr = drawStill(d, t, b, m, nv, start, n, up, stride); o.SetVertexShaderConstantF(d, 0, c[0], 1); return hr; }
+    if (vs) IDirect3DVertexShader9_Release(vs);
+    if (!g_moving || FAILED(o.GetVertexShaderConstantF(d, VS_UV, c[0], 3))) return drawStill(d, t, b, m, nv, start, n, up, stride);
+    uv._11 = c[0][0]; uv._21 = c[0][1]; uv._31 = uv._41 = c[0][2]; uv._12 = c[1][0]; uv._22 = c[1][1]; uv._32 = uv._42 = c[1][2]; uv._33 = uv._44 = 1.f;
+    o.GetTransform(d, D3DTS_TEXTURE0, &old); o.GetTextureStageState(d, 0, D3DTSS_TEXTURETRANSFORMFLAGS, &flags);
+    o.SetTransform(d, D3DTS_TEXTURE0, &uv); o.SetTextureStageState(d, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
+    hr = drawStill(d, t, b, m, nv, start, n, up, stride);
+    o.SetTransform(d, D3DTS_TEXTURE0, &old); o.SetTextureStageState(d, 0, D3DTSS_TEXTURETRANSFORMFLAGS, flags);
+    return hr;
+}
+// Clouds: Direct3D takes the shift of a flat texture from row 3 of its matrix and ignores row 4, Remix reads row 4. Fill in both.
+static HRESULT WINAPI hSetTransform(IDirect3DDevice9 *d, D3DTRANSFORMSTATETYPE k, const D3DMATRIX *in) {
+    D3DMATRIX m;
+    if (!in || k < D3DTS_TEXTURE0 || k > D3DTS_TEXTURE1 || in->_41 != 0.f || in->_42 != 0.f || (in->_31 == 0.f && in->_32 == 0.f)) return o.SetTransform(d, k, in);
+    m = *in; m._41 = m._31; m._42 = m._32; return o.SetTransform(d, k, &m);
+}
+// Remix does not know every pair of blend factors and shows the rest as solid. Smoke uses such a pair; this one looks the same.
+static DWORD fixBlend(IDirect3DDevice9 *d) { // returns the source factor to restore, or 0
+    DWORD v = 0, s = 0;
+    if (g_fvf != (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1)) return 0;
+    o.GetRenderState(d, D3DRS_ALPHABLENDENABLE, &v); if (!v) return 0;
+    o.GetRenderState(d, D3DRS_DESTBLEND, &v); if (v != D3DBLEND_INVSRCALPHA) return 0;
+    o.GetRenderState(d, D3DRS_SRCBLEND, &s); if (s != D3DBLEND_INVSRCCOLOR && s != D3DBLEND_SRCCOLOR) return 0;
+    o.SetRenderState(d, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA); return s;
+}
+// The client makes objects see-through for half a second when they come into range or leave it (texture factor: black with the opacity as alpha).
+// The fade into the sky skips see-through objects, so draw them solid where that fade is at work.
+static int fadeBegin(IDirect3DDevice9 *d, DWORD *old) {
+    DWORD v = 0; D3DMATRIX w; float org[2], cam[3], x, z; IDirect3DVertexShader9 *vs = NULL;
+    if (!g_onScreen) return 0;
+    o.GetRenderState(d, D3DRS_ALPHABLENDENABLE, &v); if (!v) return 0;
+    o.GetRenderState(d, D3DRS_TEXTUREFACTOR, &v); if (v & 0xFFFFFF || v >= 0xFF000000u) return 0;
+    o.GetRenderState(d, D3DRS_DESTBLEND, &v); if (v != D3DBLEND_INVSRCALPHA) return 0;
+    o.GetVertexShader(d, &vs); if (!vs) return 0;
+    IDirect3DVertexShader9_Release(vs);
+    if (!mapOrigin(org, cam)) return 0;
+    o.GetTransform(d, D3DTS_WORLD, &w); x = w._41 - cam[0]; z = w._43 - cam[2]; if (x * x + z * z < g_fadeMin * g_fadeMin) return 0;
+    o.GetTextureStageState(d, 0, D3DTSS_ALPHAOP, &old[0]); o.GetTextureStageState(d, 0, D3DTSS_ALPHAARG1, &old[1]);
+    o.SetRenderState(d, D3DRS_ALPHABLENDENABLE, FALSE); o.SetTextureStageState(d, 0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1); o.SetTextureStageState(d, 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+    return 1;
+}
 static HRESULT WINAPI hDIP(IDirect3DDevice9 *d, D3DPRIMITIVETYPE t, INT b, UINT m, UINT nv, UINT start, UINT n) {
-    unsigned lights = lightsOn(d); HRESULT hr; noteGlow(d, b + m, nv, n); hr = drawMesh(d, t, b, m, nv, start, n);
-    if (g_window) drawWindow(d, t, m, nv, start, n);
+    unsigned lights = lightsOn(d); HRESULT hr; DWORD blend, old[2]; int solid; noteGlow(d, b + m, nv, n); blend = fixBlend(d); solid = fadeBegin(d, old);
+    hr = drawMesh(d, t, b, m, nv, start, n);
+    if (g_window) drawWindow(d, t, m, nv, start);
+    if (blend) o.SetRenderState(d, D3DRS_SRCBLEND, blend);
+    if (solid) { o.SetRenderState(d, D3DRS_ALPHABLENDENABLE, TRUE); o.SetTextureStageState(d, 0, D3DTSS_ALPHAOP, old[0]); o.SetTextureStageState(d, 0, D3DTSS_ALPHAARG1, old[1]); }
     if (lights) lightsOff(d, lights);
     return hr;
 }
@@ -881,7 +1020,7 @@ static void hookDevice(IDirect3DDevice9 *d) {
     o = *t;
     if (!VirtualProtect(t, sizeof *t, PAGE_READWRITE, &old)) return;
     t->SetFVF = hSetFVF; t->SetVertexDeclaration = hSetVertexDeclaration; t->CreateVertexShader = hCreateVertexShader; t->EndScene = hEndScene; t->Reset = hReset; t->SetRenderTarget = hSetRenderTarget; t->SetLight = hSetLight;
-    t->DrawPrimitive = hDP; t->DrawIndexedPrimitive = hDIP; t->DrawPrimitiveUP = hDPUP;
+    t->SetTransform = hSetTransform; t->DrawPrimitive = hDP; t->DrawIndexedPrimitive = hDIP; t->DrawPrimitiveUP = hDPUP;
     VirtualProtect(t, sizeof *t, old, &old);
 }
 

@@ -1,7 +1,7 @@
 // Generated. Lamps, torches and fires of the 1.188 world models: which mesh, and where on it the light sits.
 // Meshes with count 0 are the glass and bulbs around such a light.
 // Meshes of kind 4 and 5 have no light: their surface glows.
-// kind: 0 warm white, 1 orange, 2 red, 3 fire, 4 window lit at night, 5 always blue
+// kind: 0 warm white, 1 orange, 2 red, 3 fire, 4 window lit at night, 5 always blue, 6 always red (x = first triangle, y = how many, z = height of the middle)
 typedef struct { unsigned char kind; float x, y, z; } LampLight;
 typedef struct { unsigned hash; unsigned short verts, tris, first, count; } LampMesh;
 static const LampLight kLampLights[] = {
@@ -107,6 +107,8 @@ static const LampLight kLampLights[] = {
     { 0, -113.8f, 108.6f, -826.4f }, { 0, 107.3f, 108.6f, -826.4f }, { 0, 107.2f, 108.6f, -1109.5f }, { 0, -113.8f, 108.6f, -1109.6f }, { 0, -1887.0f, 108.6f, -1108.5f }, { 0, -2108.0f, 108.6f, -1108.5f }, { 0, -2108.1f, 108.6f, -825.3f }, { 0, -1887.1f, 108.6f, -825.4f }, { 0, -1004.6f, 108.6f, -113.6f }, { 0, -1004.5f, 108.6f, 107.4f }, { 0, 988.4f, 108.6f, -113.6f }, { 0, 988.4f, 108.6f, 107.4f }, { 0, 1879.6f, 108.6f, -827.6f }, { 0, 2100.7f, 108.6f, -827.6f }, { 0, 2100.7f, 108.6f, -1110.8f }, { 0, 1879.7f, 108.6f, -1110.7f }, { 0, 1880.3f, 108.6f, 790.2f }, { 0, 2101.3f, 108.6f, 790.2f }, { 0, 2101.3f, 108.6f, 1076.9f }, { 0, 1880.3f, 108.6f, 1077.0f }, { 0, 1880.3f, 108.6f, 1345.0f }, { 0, 2101.3f, 108.6f, 1345.0f }, { 0, -1884.6f, 108.6f, 790.2f }, { 0, -2105.6f, 108.6f, 790.2f }, { 0, -2105.6f, 108.6f, 1076.9f }, { 0, -1884.6f, 108.6f, 1077.0f }, { 0, -1884.6f, 108.6f, 1345.0f }, { 0, -2105.6f, 108.6f, 1345.1f },
     { 4, 0.f, 0.f, 0.f },
     { 5, 0.f, 0.f, 0.f },
+    { 6, 0.f, 35.f, 80.f },
+    { 6, 283.f, 35.f, 370.f },
 };
 static const LampMesh kLampMeshes[] = {
     { 0x92872AFFu, 42, 24, 0, 1 },
@@ -254,11 +256,7 @@ static const LampMesh kLampMeshes[] = {
     { 0x795D4835u, 88, 44, 417, 1 },
     { 0x5C6206CDu, 94, 40, 417, 1 },
     { 0xD7F04FD0u, 96, 48, 417, 1 },
-    { 0x6DA8CCB4u, 96, 54, 417, 1 },
-    { 0xB24BE240u, 96, 54, 417, 1 },
     { 0x6C4C0F0Eu, 100, 50, 417, 1 },
-    { 0x72488477u, 104, 80, 417, 1 },
-    { 0xA896BDCBu, 104, 80, 417, 1 },
     { 0xDAF703A1u, 112, 56, 417, 1 },
     { 0xFC84B152u, 112, 58, 417, 1 },
     { 0x20787350u, 120, 60, 417, 1 },
@@ -288,6 +286,8 @@ static const LampMesh kLampMeshes[] = {
     { 0xC0A33E88u, 1304, 652, 417, 1 },
     { 0x10EF9FC7u, 2192, 888, 417, 1 },
     { 0xEA51A6DCu, 108, 120, 418, 1 },
+    { 0xE5AE9D73u, 46, 35, 419, 1 },
+    { 0x9A410079u, 501, 466, 420, 1 },
     { 0x63652041u, 8, 4, 0, 0 },
     { 0x6A88F038u, 12, 12, 0, 0 },
     { 0x9E826AE6u, 12, 12, 0, 0 },
