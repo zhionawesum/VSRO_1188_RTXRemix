@@ -60,6 +60,8 @@ try {
     # The game loads the compatibility layer, which loads Remix under its new name.
     Move-Item -LiteralPath "$work\files\d3d9.dll" -Destination "$work\files\d3d9_remix.dll"
     Copy-Item -LiteralPath $compat -Destination "$work\files\d3d9.dll"
+    # Lets the compatibility layer match the fade into the sky to the draw distance.
+    'exposeRemixApi = True' | Set-Content -LiteralPath "$work\files\.trex\bridge.conf" -Encoding ASCII
 
     $files = Get-ChildItem -LiteralPath "$work\files" -Recurse -File -Force |
         ForEach-Object { $_.FullName.Substring("$work\files\".Length) }

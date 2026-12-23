@@ -14,7 +14,11 @@ Silkroad Online vSRO 1.188 client.
 - **Buildings:** walls made of several see-through layers no longer vanish while the camera moves.
 - **Characters:** every character is ray traced, also when a name label is drawn before it or the mouse is over a name.
 - **Draw distance:** two sliders set how far away small objects (benches, lamp posts) and everything else stay visible.
-- **Lamps and fires:** street lamps light up at night, torches and campfires always give light.
+- **Lamps, fires and windows:** street lamps and lit windows glow at night, torches and campfires always give light.
+- **Effects:** portals, magic and glowing weapons light up their surroundings in their own colour.
+- **Distance fade:** far-away buildings fade into the sky instead of popping in and out.
+- **Water:** rivers, lakes and fountains have their own water colour.
+- **GM console:** opens with Shift+~ on keyboards where ~ is a dead key, such as US-International (game master accounts only).
 - **Weather:** rain and snow replace the sharp sunlight by soft, grey light.
 - **Normals:** characters are lit by the pose they are in, rotated objects are lit from the right side, and edges under 60 degrees are smooth.
 - **Shiny gear:** armour and weapons show their own texture instead of a black reflection image.
@@ -70,6 +74,7 @@ Run `uninstall.bat` and enter the same folder. Only files added by the installer
 - **The sun does not move the shadows:** this only works with the original 1.188 `sro_client.exe`; other builds keep
   the client's fixed light direction. The sliders, lamp lights and weather do not work there either.
 - **Sunlight too strong or too weak:** change `rtx.lightConversionDistantLightFixedIntensity` in `rtx.conf`.
+- **No fade into the sky:** set `rtx.viewDistance.distanceMode = 0` in `rtx.conf`.
 - **Nights too dark or too bright:** change `rtx.autoExposure.evMinValue` in `rtx.conf`; lower is brighter.
 - **Surfaces too matte or too shiny:** change `rtx.legacyMaterial.roughnessConstant` in `rtx.conf`.
 - Remix logs are in `rtx-remix\logs` inside the game folder.
