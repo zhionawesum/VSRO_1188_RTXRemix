@@ -1,0 +1,11 @@
+# Never commit game files or Remix binaries
+*.pk2
+*.exe
+*.dll
+*.zip
+*.rar
+*.dat
+.trex/
+rtx-remix/
+*.log
+*.dxvk-cache
