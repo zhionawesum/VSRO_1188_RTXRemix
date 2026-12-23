@@ -9,3 +9,6 @@
 rtx-remix/
 *.log
 *.dxvk-cache
+
+# The compatibility layer built from src/
+!bin/d3d9.dll

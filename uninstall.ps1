@@ -1,4 +1,4 @@
-# Removes only the files that install.ps1 added. rtx.conf and rtx-remix\ (your settings/captures) are kept.
+# Removes only the files that install.ps1 added. rtx.conf, vsro_compat.ini and rtx-remix\ (your settings/captures) are kept.
 param([string]$GameDir)
 $ErrorActionPreference = 'Stop'
 
@@ -27,4 +27,4 @@ if (Test-Path -LiteralPath $trex) {
     }
 }
 Remove-Item -LiteralPath $manifest -Force
-Write-Host 'RTX Remix removed. rtx.conf and the rtx-remix folder were kept, if present.'
+Write-Host 'RTX Remix removed. rtx.conf, vsro_compat.ini and the rtx-remix folder were kept, if present.'

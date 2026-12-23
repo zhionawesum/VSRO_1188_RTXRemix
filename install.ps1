@@ -25,6 +25,9 @@ if (Get-Process -Name 'sro_client', 'NvRemixBridge' -ErrorAction SilentlyContinu
     throw 'Silkroad is running. Close it and try again.'
 }
 
+$compat = Join-Path $PSScriptRoot 'bin\d3d9.dll'
+if (-not (Test-Path -LiteralPath $compat)) { throw "bin\d3d9.dll is missing. Unpack the whole download and try again." }
+
 $manifest  = Join-Path $GameDir $ManifestName
 $reinstall = Test-Path -LiteralPath $manifest
 foreach ($name in 'd3d9.dll', '.trex') {
@@ -54,6 +57,10 @@ try {
     New-Item -ItemType Directory -Path "$work\files\.trex\licenses" -Force | Out-Null
     Get-ChildItem -LiteralPath "$work\files" -Filter '*.txt' -File | Move-Item -Destination "$work\files\.trex\licenses"
 
+    # The game loads the compatibility layer, which loads Remix under its new name.
+    Move-Item -LiteralPath "$work\files\d3d9.dll" -Destination "$work\files\d3d9_remix.dll"
+    Copy-Item -LiteralPath $compat -Destination "$work\files\d3d9.dll"
+
     $files = Get-ChildItem -LiteralPath "$work\files" -Recurse -File -Force |
         ForEach-Object { $_.FullName.Substring("$work\files\".Length) }
     # Written before copying, so an interrupted install can be repeated or uninstalled.
@@ -69,8 +76,11 @@ try {
     # Mod settings: never overwrite a config the player already has.
     $conf = Join-Path $PSScriptRoot 'rtx.conf'
     $destConf = Join-Path $GameDir 'rtx.conf'
-    if ((Test-Path -LiteralPath $conf) -and -not (Test-Path -LiteralPath $destConf)) {
+    if (-not (Test-Path -LiteralPath $destConf)) {
         Copy-Item -LiteralPath $conf -Destination $destConf
+    }
+    elseif ((Get-FileHash -LiteralPath $conf).Hash -ne (Get-FileHash -LiteralPath $destConf).Hash) {
+        Write-Warning "Your existing rtx.conf was kept. If the game looks wrong, replace it with the rtx.conf from this download."
     }
     Write-Host "Done: $($files.Count) files installed. Start the game as usual; Alt+X opens the Remix menu."
 }
